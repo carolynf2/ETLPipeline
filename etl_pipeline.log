@@ -1,0 +1,58 @@
+2025-08-16 14:50:06,499 - INFO - ETL Pipeline initialized with database: etl_test.db
+2025-08-16 14:50:06,500 - INFO - Added extraction source: customers
+2025-08-16 14:50:06,500 - INFO - Added extraction source: products
+2025-08-16 14:50:06,500 - INFO - Added extraction source: orders
+2025-08-16 14:50:06,500 - INFO - Added transformation for table: dim_customers
+2025-08-16 14:50:06,500 - INFO - Added transformation for table: dim_products
+2025-08-16 14:50:06,500 - INFO - Added transformation for table: fact_orders
+2025-08-16 14:50:06,500 - INFO - Added validation rule 'required_columns' for table: dim_customers
+2025-08-16 14:50:06,500 - INFO - Added validation rule 'no_null_ids' for table: dim_customers
+2025-08-16 14:50:06,500 - INFO - Added validation rule 'min_rows' for table: dim_customers
+2025-08-16 14:50:06,500 - INFO - Added validation rule 'required_columns' for table: dim_products
+2025-08-16 14:50:06,500 - INFO - Added validation rule 'data_types' for table: dim_products
+2025-08-16 14:50:06,501 - INFO - Added validation rule 'required_columns' for table: fact_orders
+2025-08-16 14:50:06,501 - INFO - Added validation rule 'no_null_orders' for table: fact_orders
+2025-08-16 14:50:06,503 - INFO - Starting ETL pipeline: test_data_pipeline (Run ID: 1)
+2025-08-16 14:50:06,503 - INFO - Processing source: customers
+2025-08-16 14:50:06,515 - INFO - Extracted 100 records from CSV: customers.csv
+2025-08-16 14:50:06,515 - INFO - Applying transformations to table: dim_customers
+2025-08-16 14:50:06,524 - INFO - Transformation completed for table: dim_customers
+2025-08-16 14:50:06,524 - INFO - Validating data for table: dim_customers
+2025-08-16 14:50:06,524 - INFO - Validation completed for dim_customers: PASSED
+2025-08-16 14:50:06,533 - INFO - Loaded 100 records into table: dim_customers
+2025-08-16 14:50:06,533 - INFO - Processing source: products
+2025-08-16 14:50:06,547 - INFO - Extracted 50 records from JSON: products.json
+2025-08-16 14:50:06,547 - INFO - Applying transformations to table: dim_products
+2025-08-16 14:50:06,550 - INFO - Transformation completed for table: dim_products
+2025-08-16 14:50:06,550 - INFO - Validating data for table: dim_products
+2025-08-16 14:50:06,550 - INFO - Validation completed for dim_products: PASSED
+2025-08-16 14:50:06,559 - INFO - Loaded 50 records into table: dim_products
+2025-08-16 14:50:06,559 - INFO - Processing source: orders
+2025-08-16 14:50:06,604 - INFO - Extracted 200 records from Excel: orders.xlsx
+2025-08-16 14:50:06,604 - INFO - Applying transformations to table: fact_orders
+2025-08-16 14:50:06,618 - INFO - Transformation completed for table: fact_orders
+2025-08-16 14:50:06,618 - INFO - Validating data for table: fact_orders
+2025-08-16 14:50:06,618 - INFO - Validation completed for fact_orders: PASSED
+2025-08-16 14:50:06,629 - INFO - Loaded 200 records into table: fact_orders
+2025-08-16 14:50:06,632 - INFO - ETL pipeline completed: test_data_pipeline in 0.13s
+2025-08-16 14:50:06,632 - INFO - Total records processed: 350, Errors: 0
+2025-08-16 14:50:06,669 - INFO - Executed SELECT query, returned 3 rows
+2025-08-16 14:50:06,673 - INFO - Executed SELECT query, returned 5 rows
+2025-08-16 14:50:06,676 - INFO - Executed SELECT query, returned 6 rows
+2025-08-16 14:50:06,678 - INFO - Executed SELECT query, returned 5 rows
+2025-08-16 14:50:06,682 - INFO - Exported 100 records from dim_customers to exported_customers.csv
+2025-08-16 14:50:06,684 - INFO - Exported 50 records from dim_products to exported_products.json
+2025-08-16 14:50:06,698 - INFO - Added extraction source: new_orders
+2025-08-16 14:50:06,701 - INFO - Starting ETL pipeline: incremental_orders (Run ID: 2)
+2025-08-16 14:50:06,701 - INFO - Processing source: new_orders
+2025-08-16 14:50:06,712 - INFO - Extracted 20 records from CSV: new_orders.csv
+2025-08-16 14:50:06,712 - INFO - Applying transformations to table: fact_orders
+2025-08-16 14:50:06,719 - INFO - Transformation completed for table: fact_orders
+2025-08-16 14:50:06,719 - INFO - Validating data for table: fact_orders
+2025-08-16 14:50:06,719 - INFO - Validation completed for fact_orders: PASSED
+2025-08-16 14:50:06,725 - INFO - Loaded 20 records into table: fact_orders
+2025-08-16 14:50:06,728 - INFO - ETL pipeline completed: incremental_orders in 0.03s
+2025-08-16 14:50:06,728 - INFO - Total records processed: 20, Errors: 0
+2025-08-16 14:50:06,729 - INFO - Executed SELECT query, returned 1 rows
+2025-08-16 14:50:06,732 - INFO - Cleaned up 2 old ETL run records
+2025-08-16 14:50:06,733 - INFO - ETL Pipeline database connection closed
